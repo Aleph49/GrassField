@@ -47,8 +47,8 @@ int main() {
 
 	Shader shaderTerrain("terrain.vert", "terrain.frag");
 
-	Height height(1, 3, 2, 0.5);
-	Terrain ground(height, 10, 5.0);
+	Height height(4, 20, 50, 0.5);
+	Terrain ground(height, 100, 2.0);
 
 	glEnable(GL_DEPTH_TEST);
 

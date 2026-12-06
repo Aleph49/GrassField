@@ -7,8 +7,22 @@ Height::Height(unsigned int seed, int octaves, float lacunarity, float gain) {
 	Height::gain = gain;
 }
 
-float Height::GetHeight(float x, float z) const {
-	return sin(x)*cos(z);
+float Height::GetHeight(float x ,float z) const {
+    
+    float value = 0.0f;
+    float amplitude = 0.5f;
+   
+    for (int i = 0; i < octaves; i++) {
+        value += amplitude * Noise(x, z);
+
+        float sx = (seed % 100) * 1.37f;
+        float sz = (seed % 100) * 2.11f;
+        x *= sx;
+        z *= sz;
+        amplitude *= gain;
+    }  
+
+    return value;
 }
 
 glm::vec3 Height::GetNormal(float x, float z) const {
@@ -19,6 +33,34 @@ glm::vec3 Height::GetNormal(float x, float z) const {
 
 }
 
+float Height::Random(glm::vec2 vec) const {
+    unsigned int h = static_cast<unsigned int>(vec.x) * 374761393u
+        + static_cast<unsigned int>(vec.y) * 668265263u
+        + seed * 2246822519u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    h ^= (h >> 16);
+    return (h & 0xFFFFFFu) / 16777215.0f;
+}
+
+float Height::Mix(float a, float b, float t) const {
+    return a * (1.0f - t) + b * t; 
+}
+
 float Height::Noise(float x, float z) const {
-	return 0.0f;
+    glm::vec2 i = glm::vec2{ std::floor(x), std::floor(z) };
+    glm::vec2 f = glm::vec2{
+        x - std::floor(x),
+        z - std::floor(z)
+    };
+
+    float a = Random(i);
+    float b = Random(i + glm::vec2(1.0f, 0.0f));
+    float c = Random(i + glm::vec2(0.0f, 1.0f));
+    float d = Random(i + glm::vec2(1.0f, 1.0f));
+
+    glm::vec2 u = f * f * (3.0f - 2.0f * f);
+
+    return Mix(a, b, u.x) +
+        (c - a) * u.y * (1.0 - u.x) +
+        (d - b) * u.x * u.y;
 }
