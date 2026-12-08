@@ -3,8 +3,8 @@
 out vec4 FragColor;
 in vec3 color;
 
-vec3 brown = vec3(0.545, 0.271, 0.071);
-vec3 green = vec3(0.0, 1.0, 0.0);
+uniform vec3 green;
+uniform vec3 brown;
 
 in float height;
 

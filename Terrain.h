@@ -20,14 +20,18 @@ public:
 
 	float minHeight;
 	float maxHeight;
+
+	int vboId;
 	
 	std::vector<Vertex> vertices;
 	std::vector<GLuint> indices;
 	VAO VAO;
+	
 
 	Terrain(const Height& height, int resolution, float size);
 
 	void Draw(Shader& shader, Camera& camera);
+	void RegenerateVertices(const Height& height);
 	
 	void Delete();
 

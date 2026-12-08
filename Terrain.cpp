@@ -10,6 +10,7 @@ Terrain::Terrain(const Height& height, int resolution, float size) {
 	VAO.Bind();
 
 	VBO VBO1(vertices);
+	vboId = VBO1.ID;
 	EBO EBO1(indices);
 
 	VAO.LinkAttrib(VBO1, 0, 3, GL_FLOAT, sizeof(Vertex), (void*)0); // position
@@ -60,6 +61,16 @@ void Terrain::GenerateVertices(const Height& height) {
 		}
 	}
 }
+
+void Terrain::RegenerateVertices(const Height& height) {
+	Terrain::GenerateVertices(height);
+	// bind vbo 
+	glBindBuffer(GL_ARRAY_BUFFER, vboId);
+	// upload vertices there
+	glBufferSubData(GL_ARRAY_BUFFER, 0, vertices.size() * sizeof(Vertex), vertices.data());
+
+}
+
 void Terrain::GenerateIndices() {
 	indices.clear();
 	indices.reserve(6 * (resolution - 1) * (resolution - 1));

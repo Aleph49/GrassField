@@ -17,8 +17,8 @@ float Height::GetHeight(float x ,float z) const {
 
         float sx = (seed % 100) * 1.37f;
         float sz = (seed % 100) * 2.11f;
-        x *= sx;
-        z *= sz;
+        x *= lacunarity;
+        z *= lacunarity;
         amplitude *= gain;
     }  
 
@@ -34,7 +34,8 @@ glm::vec3 Height::GetNormal(float x, float z) const {
 }
 
 float Height::Random(glm::vec2 vec) const {
-    unsigned int h = static_cast<unsigned int>(vec.x) * 374761393u
+    int x = vec.x;
+    unsigned int h = static_cast<unsigned int>(x) * 374761393u
         + static_cast<unsigned int>(vec.y) * 668265263u
         + seed * 2246822519u;
     h = (h ^ (h >> 13)) * 1274126177u;

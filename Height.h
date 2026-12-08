@@ -7,7 +7,7 @@
 class Height
 {
 public:
-	unsigned int seed;
+	int seed;
 	int octaves;
 	float lacunarity;
 	float gain;
