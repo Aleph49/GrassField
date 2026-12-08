@@ -96,7 +96,7 @@ int main() {
 		
 		ImGui::SliderInt("Octaves", &height.octaves, 1, 8);
 		ImGui::SliderFloat("Gain", &height.gain, 0.1f, 0.9f);
-		ImGui::SliderFloat("Lacunarity", &height.lacunarity, 1.0f, 100.0f);
+		ImGui::SliderFloat("Lacunarity", &height.lacunarity, 1.0f, 20.0f);
 		ImGui::SliderInt("Seed", &height.seed, 1.0f, 20.0f);
 
 		if (ImGui::Button("Apply")) {
