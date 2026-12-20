@@ -67,8 +67,8 @@ int main() {
 
 	Shader shaderTerrain("terrain.vert", "terrain.frag");
 
-	Height height(4, 7, 5, 0.5);
-	Terrain ground(height, 100, 2.0);
+	Height height(4, 7, 5, 0.5f, 0.5f);
+	Terrain ground(height, 100, 2.0f);
 
 	glEnable(GL_DEPTH_TEST);
 
@@ -96,8 +96,9 @@ int main() {
 		
 		ImGui::SliderInt("Octaves", &height.octaves, 1, 8);
 		ImGui::SliderFloat("Gain", &height.gain, 0.1f, 0.9f);
-		ImGui::SliderFloat("Lacunarity", &height.lacunarity, 1.0f, 20.0f);
-		ImGui::SliderInt("Seed", &height.seed, 1.0f, 20.0f);
+		ImGui::SliderFloat("Lacunarity", &height.lacunarity, 1.0f, 10.0f);
+		ImGui::SliderFloat("Frequency", &height.frequency, 0.1f, 1.0f);
+		ImGui::SliderInt("Seed", &height.seed, 1, 20);
 
 		if (ImGui::Button("Apply")) {
 			verticesRegenerate = true;

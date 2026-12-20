@@ -41,6 +41,9 @@ void Terrain::GenerateVertices(const Height& height) {
 	vertices.clear();
 	vertices.reserve(resolution * resolution);
 
+	minHeight = {0};
+	maxHeight = {0};
+
 	for (int j = 0; j < resolution; j++)
 	{
 		for (int i = 0; i < resolution; i++)

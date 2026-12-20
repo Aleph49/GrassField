@@ -156,6 +156,7 @@
     <ClCompile Include="extermal\imgui\imgui_tables.cpp" />
     <ClCompile Include="extermal\imgui\imgui_widgets.cpp" />
     <ClCompile Include="glad.c" />
+    <ClCompile Include="Grass.cpp" />
     <ClCompile Include="Height.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Shader.cpp" />

@@ -1,14 +1,17 @@
 #include "Height.h"
 
-Height::Height(unsigned int seed, int octaves, float lacunarity, float gain) {
+Height::Height(unsigned int seed, int octaves, float lacunarity, float gain, float frequency) {
 	Height::seed = seed;
 	Height::octaves = octaves;
 	Height::lacunarity = lacunarity;
 	Height::gain = gain;
+    Height::frequency = frequency;
 }
 
 float Height::GetHeight(float x ,float z) const {
-    
+    x *= frequency;
+    z *= frequency;
+
     float value = 0.0f;
     float amplitude = 0.5f;
    

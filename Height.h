@@ -11,8 +11,9 @@ public:
 	int octaves;
 	float lacunarity;
 	float gain;
+	float frequency;
 
-	Height(unsigned int seed, int octaves, float lacunarity, float gain);
+	Height(unsigned int seed, int octaves, float lacunarity, float gain, float frequency);
 
 	float GetHeight(float x, float z) const;
 	glm::vec3 GetNormal(float x, float z) const;
