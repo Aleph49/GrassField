@@ -157,6 +157,7 @@
     <ClCompile Include="extermal\imgui\imgui_widgets.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="Grass.cpp" />
+    <ClCompile Include="GrassBlade.cpp" />
     <ClCompile Include="Height.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Shader.cpp" />
@@ -178,6 +179,7 @@
     <ClInclude Include="extermal\imgui\imstb_textedit.h" />
     <ClInclude Include="extermal\imgui\imstb_truetype.h" />
     <ClInclude Include="Grass.h" />
+    <ClInclude Include="GrassBlade.h" />
     <ClInclude Include="Height.h" />
     <ClInclude Include="Shader.h" />
     <ClInclude Include="Terrain.h" />

@@ -11,6 +11,7 @@
 #include "Camera.h"
 #include "Terrain.h"
 #include "Height.h"
+#include "GrassBlade.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 	glViewport(0, 0, width, height);
@@ -66,9 +67,12 @@ int main() {
 
 
 	Shader shaderTerrain("terrain.vert", "terrain.frag");
+	Shader shaderBlade("grass.vert", "grass.frag");
 
 	Height height(4, 7, 5, 0.5f, 0.5f);
-	Terrain ground(height, 100, 2.0f);
+	Terrain ground(height, 10, 2.0f);
+
+	GrassBlade blade;
 
 	glEnable(GL_DEPTH_TEST);
 
@@ -128,6 +132,7 @@ int main() {
 
 		if(drawTerrain){
 			ground.Draw(shaderTerrain, camera);
+			blade.Draw(shaderBlade, camera);
 		}
 
 		shaderTerrain.Activate();
@@ -142,6 +147,7 @@ int main() {
 		glfwPollEvents();
 	}
 	ground.Delete();
+	blade.Delete();
 
 	ImGui_ImplOpenGL3_Shutdown();
 	ImGui_ImplGlfw_Shutdown();
