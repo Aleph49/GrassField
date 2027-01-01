@@ -187,6 +187,8 @@
     <ClInclude Include="VBO.h" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="blade.frag" />
+    <None Include="blade.vert" />
     <None Include="grass.frag" />
     <None Include="grass.vert" />
     <None Include="terrain.frag" />

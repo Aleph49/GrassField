@@ -16,6 +16,7 @@ GrassBlade::GrassBlade(const BladeSettings& settings) : settings(settings) {
 	vao.LinkAttrib(vbo, 0, 3, GL_FLOAT, sizeof(Vertex), (void*)0);                   // position
 	vao.LinkAttrib(vbo, 1, 3, GL_FLOAT, sizeof(Vertex), (void*)(3 * sizeof(float))); // normal
 	vao.LinkAttrib(vbo, 2, 3, GL_FLOAT, sizeof(Vertex), (void*)(6 * sizeof(float))); // color
+	vao.LinkAttrib(vbo, 3, 2, GL_FLOAT, sizeof(Vertex), (void*)(8 * sizeof(float))); // color
 
 	vao.Unbind();
 	vbo.Unbind();
@@ -58,13 +59,12 @@ void GrassBlade::Generate() {
 	const glm::vec3 baseColor(0.05f, 0.25f, 0.05f);
 	const glm::vec3 tipColor(0.45f, 0.75f, 0.20f);
 	const glm::vec3 normal(0.0f, 0.0f, 1.0f);
-	const float p = 2.0f; //packing
 
 	// 
 	for (int k = 0; k < n; k++)
 	{
 
-		float t = (float)1.0f - pow(1.0f - (k/n), p);
+		float t = 1.0f - pow(1.0f - ((float)k/n), 2.0f);
 		float y = t * settings.height;
 
 		

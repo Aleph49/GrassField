@@ -15,9 +15,9 @@
 
 struct BladeSettings {
 	float height = 1.0f;
-	float width = 0.1f;
+	float width = 0.4f;
 	float sharpness = 0.3f;
-	int segments = 4;
+	int segments = 7;
 };
 
 class GrassBlade {

@@ -142,5 +142,11 @@
     <None Include="grass.vert">
       <Filter>Resource Files</Filter>
     </None>
+    <None Include="blade.vert">
+      <Filter>Resource Files</Filter>
+    </None>
+    <None Include="blade.frag">
+      <Filter>Resource Files</Filter>
+    </None>
   </ItemGroup>
 </Project>

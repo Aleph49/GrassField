@@ -12,13 +12,14 @@
 #include "Terrain.h"
 #include "Height.h"
 #include "GrassBlade.h"
+#include "Grass.h"
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
 	glViewport(0, 0, width, height);
 }
 
-const int screen_width = 600;
-const int screen_hight = 600;
+const int screen_width = 1000;
+const int screen_hight = 1000;
 
 int main() {
 	glfwInit();
@@ -65,15 +66,20 @@ int main() {
 
 
 
-
+	///----SHADER_FILES------///
 	Shader shaderTerrain("terrain.vert", "terrain.frag");
-	Shader shaderBlade("grass.vert", "grass.frag");
-
+	//Shader shaderBlade("blade.vert", "blade.frag");
+	Shader shaderGrass("grass.vert", "grass.frag");
+	
+	///----INSTANTIATION---////
 	Height height(4, 7, 5, 0.5f, 0.5f);
 	Terrain ground(height, 10, 2.0f);
 
-	GrassBlade blade;
+	//GrassBlade blade;
+	Grass grass(height);
 
+
+	///----STUFF_FOR_THE_LOOP---///
 	glEnable(GL_DEPTH_TEST);
 
 	//glEnable(GL_CULL_FACE);
@@ -88,13 +94,16 @@ int main() {
 	glUniform3f(glGetUniformLocation(shaderTerrain.ID, "green"), green.x, green.y, green.z);
 	glUniform3f(glGetUniformLocation(shaderTerrain.ID, "brown"), brown.x, brown.y, brown.z);
 
+	std::cout << grass.instances.size();
+	///-------LOOOP-------///
 	while (!glfwWindowShouldClose(window)) {
 
-
+		///----IMGUI----////
 		ImGui_ImplOpenGL3_NewFrame();
 		ImGui_ImplGlfw_NewFrame();
 		ImGui::NewFrame();
 
+		///----TERRAIN_IMGUI----///
 		ImGui::Begin("Terrain");
 		ImGui::Checkbox("Draw terrain", &drawTerrain);
 		
@@ -107,11 +116,24 @@ int main() {
 		if (ImGui::Button("Apply")) {
 			verticesRegenerate = true;
 		}
-		
+
 		ImGui::ColorEdit3("Green", glm::value_ptr(green));
 		ImGui::ColorEdit3("Brown", glm::value_ptr(brown));
-		
 		ImGui::End();
+		
+		///----GRASS_IMGUI----///
+		ImGui::Begin("Grass");
+
+		ImGui::SliderFloat("Height", &grass.blade.settings.height, 0.0f, 3.0f);
+		ImGui::SliderFloat("Width", &grass.blade.settings.width, 0.0f, 1.0f);
+		ImGui::SliderFloat("Sharpness", &grass.blade.settings.sharpness, 0.0f, 1.0f);
+		ImGui::SliderInt("Segments", &grass.blade.settings.segments, 1, 10);
+		if (ImGui::Button("Apply")) {
+			grass.Regenerate(height);
+		}
+
+		ImGui::End();
+
 
 		glClearColor(0.85f, 0.85f, 0.90f, 1.0f);
 
@@ -127,12 +149,14 @@ int main() {
 
 		if (verticesRegenerate) {
 			ground.RegenerateVertices(height);
+			grass.Regenerate(height);
 			verticesRegenerate = false;
 		}
 
 		if(drawTerrain){
 			ground.Draw(shaderTerrain, camera);
-			blade.Draw(shaderBlade, camera);
+			//blade.Draw(shaderBlade, camera);
+			grass.Draw(shaderGrass, camera);
 		}
 
 		shaderTerrain.Activate();
@@ -147,7 +171,8 @@ int main() {
 		glfwPollEvents();
 	}
 	ground.Delete();
-	blade.Delete();
+	//blade.Delete();
+	grass.Delete();
 
 	ImGui_ImplOpenGL3_Shutdown();
 	ImGui_ImplGlfw_Shutdown();
